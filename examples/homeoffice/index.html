@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>움직이는 첫 화면 — 빈 틀 (홈오피스)</title>
+<!-- 움직이는 첫 화면 빈 틀 · 스크롤하면 책상 장면이 다가오고 낮 → 노을 → 밤 세 컷으로 바뀌어요. 글자·버튼·화면 칸은 예시예요. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{--plum:#2E1A5E;--deep:#1B1038;--cream:#FFF6E8;--cream2:#FBEBD6;--coral:#FF6A3D;--lime:#D7F24B;--lilac:#C9B4F7;--peach:#FFD2C2;--ink:#180F2E;--soft:#5B4C77;
+  --sl:61.24%;--st:34.01%;--sw:28.17%;--sh:31.67%}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Pretendard,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;word-break:keep-all;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.hero{height:500vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#e9dcc7}
+.view{position:absolute;inset:0;overflow:hidden}
+.frame{position:absolute;left:50%;top:50%;width:max(100vw,177.8vh);aspect-ratio:1672/941;transform:translate(-50%,-50%)}
+.cam,.cam2{position:absolute;inset:0;transform-origin:75.3% 49.8%;will-change:transform}
+.cam img.l{position:absolute;inset:0;width:100%;height:100%}
+.cut{opacity:0;transition:opacity .18s linear}
+.cut.on{opacity:1}
+.fg{transform-origin:0 100%;will-change:transform}
+.screen{position:absolute;left:var(--sl);top:var(--st);width:var(--sw);height:var(--sh);background:#111;overflow:hidden;border-radius:.25% / .4%}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.screen::after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.14),rgba(255,255,255,0) 38%);pointer-events:none}
+.glow{position:absolute;left:52%;top:18%;width:48%;height:72%;background:radial-gradient(closest-side,rgba(215,242,255,.28),transparent);opacity:0;transition:opacity .6s .35s}
+.lamp{position:absolute;right:-6%;top:-14%;width:40%;height:62%;background:radial-gradient(closest-side,rgba(255,190,110,.55),transparent);opacity:0;transition:opacity .5s .45s}
+.glow.on,.lamp.on{opacity:1}
+.flash{position:absolute;inset:0;background:#fffaf0;opacity:0;pointer-events:none;z-index:5}
+.hero[data-now="1"] .flash{animation:f1 .32s ease-out}.hero[data-now="2"] .flash{animation:f2 .32s ease-out}.hero[data-now="3"] .flash{animation:f3 .32s ease-out}
+@keyframes f1{30%{opacity:.45}}@keyframes f2{30%{opacity:.45}}@keyframes f3{30%{opacity:.35}}
+.scrim{position:absolute;inset:0;z-index:4;background:linear-gradient(90deg,rgba(255,246,232,.86) 0,rgba(255,246,232,.6) 32%,rgba(255,246,232,0) 54%);pointer-events:none}
+.copy{position:absolute;z-index:10;left:max(40px,5vw);top:50%;transform:translateY(-44%);width:min(500px,38vw);display:grid}
+.copy > *{grid-area:1/1;align-self:center}
+.intro{position:relative;transition:opacity .25s,transform .35s}
+.hi{display:block;height:0}
+.hand{display:inline-block;position:relative;top:-38px;font-size:20px;font-weight:800;color:var(--coral);transform:rotate(-6deg);letter-spacing:-.02em}
+.badge{position:absolute;right:-118px;top:-16px;width:96px;height:96px;border-radius:50%;background:var(--lime);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);display:grid;place-items:center;text-align:center;font-size:22px;font-weight:900;line-height:1.05;color:var(--ink);transform:rotate(-9deg)}
+.badge.bub{width:auto;height:auto;border-radius:22px;padding:12px 16px;font-size:18px;line-height:1.25;white-space:nowrap;right:-190px;top:-30px}
+.badge.bub::after{content:'';position:absolute;left:14px;bottom:-12px;width:18px;height:18px;background:var(--lime);border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg) skew(8deg,8deg)}
+.eyebrow{display:inline-block;font-size:14px;font-weight:700;color:var(--plum);background:var(--lime);border:2px solid var(--ink);border-radius:99px;padding:3px 12px}
+.intro h1{font-size:clamp(38px,4.1vw,60px);line-height:1.12;letter-spacing:-.035em;font-weight:900;color:var(--plum);margin-top:16px}
+.intro h1 em{font-style:normal;color:var(--coral)}
+.intro h1 .mk{background:linear-gradient(to top,var(--lime) 0 .26em,transparent .26em);padding:0 3px}
+.en{font-size:15px;font-weight:700;color:var(--soft);margin-top:12px;letter-spacing:-.01em}
+.intro .lead{font-size:17px;color:#3a2d55;margin-top:12px;max-width:440px}
+.intro .lead b{color:var(--plum);font-weight:800}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:15px;border:2.5px solid var(--ink);border-radius:99px;padding:11px 19px;box-shadow:3px 3px 0 var(--ink);background:#fff;color:var(--ink);transition:transform .15s,box-shadow .15s;white-space:nowrap}
+.pill:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.pill.dark{background:var(--plum);color:#fff}
+.pill.lime{background:var(--lime)}
+.pill.coral{background:var(--coral);color:var(--ink)}
+.meta{display:inline-block;margin-top:16px;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--soft)}
+.meta:hover{color:var(--coral)}
+.hero:not([data-now="0"]) .intro{opacity:0!important;pointer-events:none}
+.cap{background:var(--cream);border:2.5px solid var(--ink);border-radius:22px;box-shadow:7px 7px 0 var(--ink);padding:22px 24px 20px;opacity:0;transform:translateY(16px);transition:opacity .2s,transform .3s;pointer-events:none;max-width:430px}
+.cap.on{opacity:1;transform:none;pointer-events:auto}
+.cap .k{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;color:var(--soft)}
+.cap .k b{font-size:30px;line-height:1;color:var(--coral);font-weight:900;letter-spacing:-.03em}
+.cap h2{font-size:26px;line-height:1.25;letter-spacing:-.03em;color:var(--plum);margin-top:8px;font-weight:900}
+.cap p{font-size:15px;margin-top:10px;color:#3a2d55}
+.cap .auto{margin-top:12px;background:var(--lime);border:2px solid var(--ink);border-radius:12px;padding:8px 11px;font-size:14px;line-height:1.5}
+.cap .auto b{display:block;font-size:12px}
+.cap .real{display:inline-block;margin-top:12px;font-size:12px;font-weight:700;color:var(--plum);border-bottom:2px solid var(--lilac)}
+.cap .more{display:block;margin-top:10px;font-weight:800;color:var(--plum)}
+.cap .btns{margin-top:14px;gap:8px}
+.cap .btns .pill{font-size:14px;padding:9px 15px}
+.cap-shot{display:none}
+.rail{position:absolute;z-index:12;left:max(40px,5vw);bottom:26px;display:flex;gap:8px;align-items:center;font-size:13px;font-weight:800;color:var(--plum)}
+.rail i{display:block;width:150px;height:6px;border-radius:9px;background:rgba(46,26,94,.18);overflow:hidden}
+.rail i::after{content:"";display:block;height:100%;background:var(--coral);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.hero[data-now="3"] .rail{color:var(--cream)}
+.skip{position:absolute;z-index:12;right:max(28px,3vw);bottom:22px;font-size:14px;font-weight:800;background:var(--cream);border:2px solid var(--ink);border-radius:99px;padding:6px 14px;box-shadow:3px 3px 0 var(--ink)}
+@media (max-width:700px){
+  .hero{height:490vh}
+  .stage{display:flex;flex-direction:column;background:var(--cream)}
+  .copy{position:relative;left:auto;top:auto;transform:none;width:auto;margin:28px 16px 0;flex:0 0 auto;order:-1}
+  .hi{display:flex;height:auto;justify-content:space-between;align-items:center;margin-bottom:4px}
+  .hand{top:0;font-size:17px}
+  .badge{position:static;width:56px;height:56px;font-size:15px;box-shadow:3px 3px 0 var(--ink)}
+  .badge.bub{padding:8px 11px;font-size:13.5px}
+  .badge.bub::after{width:12px;height:12px;bottom:-8px;left:10px}
+  .intro h1{font-size:30px;margin-top:10px}
+  .eyebrow{font-size:12.5px}
+  .en{font-size:13px;margin-top:8px}
+  .intro .lead{font-size:14.5px;margin-top:8px}
+  .btns{margin-top:12px;gap:8px}
+  .pill{font-size:14px;padding:9px 14px}
+  .meta{margin-top:10px;font-size:11px}
+  .cap{padding:14px 16px 14px;border-radius:18px;box-shadow:5px 5px 0 var(--ink);max-width:none}
+  .cap .k b{font-size:24px}.cap h2{font-size:21px;margin-top:4px}
+  .cap p{display:none}
+  .cap .auto{font-size:13px;margin-top:8px}
+  .view{position:relative;inset:auto;flex:1 1 auto;margin-top:14px;border-top:2.5px solid var(--ink)}
+  .frame{width:auto;height:100%;left:50%;transform:translate(max(-75.3%, calc(50vw - 100%)),-50%)} 
+  .scrim{display:none}
+  .rail{left:16px;bottom:16px}.rail i{width:110px}
+  .skip{right:14px;bottom:12px;font-size:13px}
+}
+html.rm .hero{height:auto}
+html.rm .stage{position:relative;height:auto;min-height:100svh}
+html.rm .cut:not([data-cut~="0"]),html.rm .glow,html.rm .lamp,html.rm .flash,html.rm .rail,html.rm .skip{display:none}
+html.rm .copy{display:block}
+html.rm .cap{opacity:1;transform:none;pointer-events:auto;margin-top:18px}
+html.rm .cap-shot{display:block;width:100%;border:2px solid var(--ink);border-radius:10px;margin-top:10px}
+@media (min-width:701px){html.rm .copy{position:relative;top:auto;transform:none;padding:150px 0 40px;width:min(520px,40vw)}html.rm .view{position:fixed;z-index:-1}html.rm .stage{background:none}}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.6em;font-size:1.3vw;color:#2E1A5E;text-align:center}
+.ph b{font-size:2.1em;font-weight:900;letter-spacing:-.03em}
+.ph span{font-weight:700;opacity:.75}
+.ph1{background:linear-gradient(135deg,#FFF6E8,#D7F24B)}.ph2{background:linear-gradient(135deg,#FFD2C2,#FF6A3D)}.ph3{background:linear-gradient(135deg,#C9B4F7,#2E1A5E);color:#fff}
+.next{background:var(--cream);border-top:2.5px solid var(--ink);padding:110px 24px 140px;text-align:center}
+.next h2{font-size:32px;font-weight:900;letter-spacing:-.03em;color:var(--plum)}
+.next p{margin-top:10px;color:var(--soft);font-size:16px}
+</style>
+</head>
+<body>
+<section class="hero" data-scene data-cuts=".24,.5,.76" data-now="0">
+  <div class="stage">
+    <div class="view">
+      <div class="frame">
+        <div class="cam2" data-fx="s:1,.86;r:.8,1" data-fx-m="s:1,.9;r:.8,1">
+          <div class="cam" data-fx="s:1,2;x:0,-9;r:.07,.24" data-fx-m="s:1,1.6;r:.02,.24">
+            <img class="l" src="img/bg-day.webp" alt="" fetchpriority="high">
+            <img class="l cut" data-cut="2" data-src="img/bg-gold.webp" alt="">
+            <img class="l cut" data-cut="3" data-src="img/bg-night.webp" alt="">
+            <div class="lamp" data-cut="3"></div>
+            <img class="l" src="img/mid-day.webp" alt="" fetchpriority="high">
+            <img class="l cut" data-cut="2" data-src="img/mid-gold.webp" alt="">
+            <img class="l cut" data-cut="3" data-src="img/mid-night.webp" alt="">
+            <div class="screen" aria-hidden="true">
+              <div class="ph ph1 cut on" data-cut="0 1"><b>내 화면 1</b><span>여기에 내 작업 화면 그림</span></div>
+              <div class="ph ph2 cut" data-cut="2"><b>내 화면 2</b><span>두 번째 컷 그림</span></div>
+              <div class="ph ph3 cut" data-cut="3"><b>내 화면 3</b><span>세 번째 컷 그림</span></div>
+            </div>
+            <div class="glow" data-cut="3"></div>
+            <div class="fg l" data-fx="s:1,1.5;y:0,8;r:.07,.24" data-fx-m="s:1,1.3;r:.02,.24" style="position:absolute;inset:0">
+              <img class="l" src="img/fg-day.webp" alt="">
+              <img class="l cut" data-cut="3" data-src="img/fg-night.webp" alt="">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="scrim" data-fx="o:1,0;r:.05,.2"></div>
+      <div class="flash"></div>
+    </div>
+
+    <div class="copy">
+      <div class="intro" data-fx="o:1,0;y:0,-8;r:.02,.09" data-fx-m="o:1,1">
+        <div class="hi"><span class="hand">안녕하세요! ↘</span><span class="badge bub">여기에<br>한마디</span></div>
+        <span class="eyebrow">내 사이트 한 줄 소개</span>
+        <h1>YOUR NAME과 함께 하는<br><em>나만의</em> <span class="mk">사이트</span></h1>
+        <p class="en" lang="en">Your one-line English tagline.</p>
+        <p class="lead">이 문장을 내 소개로 바꿔 주세요. <b>내가 하는 일 · 잘하는 것 · 보여 줄 것</b>을 두세 줄로 적으면 돼요.</p>
+        <div class="btns">
+          <a class="pill dark" href="#next">첫 번째 버튼 ↗</a>
+          <a class="pill" href="#next">두 번째 버튼 ▶</a>
+        </div>
+        <a class="meta" href="#next">YOUR NAME / 한 줄 꼬리표</a>
+      </div>
+      <article class="cap" data-cut="1">
+        <div class="k"><b>01</b>아침 · 첫 번째 이야기</div>
+        <h2>첫 번째 카드 제목</h2>
+        <p>짧은 설명 한 줄을 여기에.</p>
+        <div class="auto"><b>⚡ 한 줄 강조</b>이 컷에서 보여 줄 것을 한두 줄로 적어요.</div>
+        <a class="more" href="#next">자세히 보기 →</a>
+      </article>
+      <article class="cap" data-cut="2">
+        <div class="k"><b>02</b>오후 · 두 번째 이야기</div>
+        <h2>두 번째 카드 제목</h2>
+        <p>짧은 설명 한 줄을 여기에.</p>
+        <div class="auto"><b>⚡ 한 줄 강조</b>노을 그림으로 바뀌는 두 번째 컷이에요.</div>
+        <a class="more" href="#next">자세히 보기 →</a>
+      </article>
+      <article class="cap" data-cut="3">
+        <div class="k"><b>03</b>밤 · 세 번째 이야기</div>
+        <h2>세 번째 카드 제목</h2>
+        <p>짧은 설명 한 줄을 여기에.</p>
+        <div class="auto"><b>⚡ 한 줄 강조</b>밤 그림과 스탠드 불빛이 켜지는 마지막 컷이에요.</div>
+        <div class="btns"><a class="pill dark" href="#next">더 보기 →</a><a class="pill lime" href="#next">아래로 ↓</a></div>
+      </article>
+    </div>
+
+    <div class="rail" aria-hidden="true"><i></i>하루 세 컷</div>
+    <a class="skip" href="#next">건너뛰기 ↓</a>
+  </div>
+</section>
+<section class="next" id="next"><h2>여기부터 내 사이트 내용</h2><p>첫 화면 아래로 이어질 글·상품·소개를 여기에 넣어요.</p></section>
+<script>
+(() => {
+  const H = document.documentElement;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { H.classList.add('rm'); return; }
+  const mobile = matchMedia('(max-width: 700px)');
+  const parse = s => Object.fromEntries((s || '').split(';').map(p => p.split(':')).filter(p => p[1])
+    .map(([k, v]) => [k.trim(), v.split(',').map(Number)]));
+  let scenes = [];
+  const build = () => scenes = [...document.querySelectorAll('[data-scene]')].map(s => ({
+    s, cuts: (s.dataset.cuts || '').split(',').filter(Boolean).map(Number), now: -1,
+    cutEls: [...s.querySelectorAll('[data-cut]')].map(e => [e, e.dataset.cut.split(' ')]),
+    els: [...s.querySelectorAll('[data-fx]')].map(e => ({ e, f: parse((mobile.matches && e.dataset.fxM) || e.dataset.fx) }))
+  }));
+  const lerp = (a, b, t) => a + (b - a) * t, clamp = v => Math.min(1, Math.max(0, v));
+  let queued = false;
+  function tick() {
+    queued = false;
+    const vh = innerHeight;
+    for (const sc of scenes) {
+      const r = sc.s.getBoundingClientRect();
+      if (r.bottom < -vh * .2 || r.top > vh * 1.2) continue;
+      const p = clamp(-r.top / Math.max(1, r.height - vh));
+      sc.s.style.setProperty('--p', p.toFixed(4));
+      const now = sc.cuts.filter(c => p >= c).length;
+      if (now !== sc.now) {
+        sc.now = now; sc.s.dataset.now = now;
+        for (const [e, list] of sc.cutEls) e.classList.toggle('on', list.includes(String(now)));
+      }
+      for (const { e, f } of sc.els) {
+        const [a, b] = f.r || [0, 1], t = clamp((p - a) / (b - a));
+        let tf = '';
+        if (f.x || f.y) tf += `translate3d(${f.x ? lerp(f.x[0], f.x[1], t) : 0}%,${f.y ? lerp(f.y[0], f.y[1], t) : 0}%,0)`;
+        if (f.s) tf += ` scale(${lerp(f.s[0], f.s[1], t)})`;
+        if (f.rot) tf += ` rotate(${lerp(f.rot[0], f.rot[1], t)}deg)`;
+        if (tf) e.style.transform = tf;
+        if (f.o) e.style.opacity = lerp(f.o[0], f.o[1], t);
+      }
+    }
+  }
+  const req = () => { if (!queued) { queued = true; requestAnimationFrame(tick); } };
+  build();
+  mobile.addEventListener('change', () => { build(); req(); });
+  addEventListener('scroll', req, { passive: true });
+  addEventListener('resize', req);
+  tick();
+})();
+</script>
+<script>
+(() => {   // 노을·밤 그림은 첫 화면이 다 뜬 뒤에 받기(처음 무게 줄이기) · 빨리 내리면 그때 바로
+  let done = false;
+  const late = () => { if (done) return; done = true; document.querySelectorAll('img[data-src]').forEach(i => { i.src = i.dataset.src; i.removeAttribute('data-src'); }); };
+  if (document.documentElement.classList.contains('rm')) return;
+  if (document.readyState === 'complete') setTimeout(late, 200); else addEventListener('load', () => setTimeout(late, 200));
+  addEventListener('scroll', function f() { if (scrollY > innerHeight * .6) { late(); removeEventListener('scroll', f); } }, { passive: true });
+})();
+</script>
+</body>
+</html>

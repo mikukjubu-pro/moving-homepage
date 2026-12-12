@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>움직이는 홈페이지 첫 화면 — 무료 틀 · 따라 하기 4단계</title>
+<meta name="description" content="스크롤하면 그림 층이 따로 움직이는 홈페이지 첫 화면 무료 틀. 그림 3장과 문장 한 줄로 내 주제 첫 화면을 만드는 4단계.">
+<style>
+  :root{--bg:#0b0d1a;--card:#141836;--line:#2c3160;--tx:#eef;--sub:#c3c7e4;--yel:#ffd84d}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--bg);color:var(--tx);line-height:1.7;word-break:keep-all}
+  main{max-width:780px;margin:0 auto;padding:44px 20px 80px}
+  h1{font-size:30px;line-height:1.35;margin:0 0 10px} h2{font-size:22px;margin:44px 0 12px} p,li{color:var(--sub)}
+  a{color:#9aa4ff}
+  .cards{display:grid;gap:12px;margin:22px 0}
+  a.card{display:block;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:#fff;text-decoration:none}
+  a.card:hover{border-color:#7b86ff} a.card b{font-size:18px} a.card span{display:block;color:#aab0d8;font-size:14px}
+  .step{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:18px 20px;margin:16px 0}
+  .step h3{margin:0 0 8px;font-size:20px} .step h3 em{font-style:normal;color:var(--yel)}
+  ol{padding-left:22px;margin:6px 0} ol li{margin:5px 0} b{color:#fff}
+  .btn{display:inline-block;background:var(--yel);color:#1a1400;font-weight:800;font-size:17px;border:0;border-radius:12px;padding:12px 20px;cursor:pointer;text-decoration:none}
+  .copy{background:#fff8d6;border:3px solid var(--yel);border-radius:14px;padding:14px 16px;margin:12px 0}
+  .copy p{color:#2b2300;margin:0 0 12px;font-size:15px}
+  .copy .btn{width:100%}
+  .tip{border-left:4px solid var(--yel);padding:8px 14px;margin:12px 0;background:#1b1f43;border-radius:0 10px 10px 0}
+  .word{font-size:14px}
+  small{color:#8f95c0}
+</style>
+</head>
+<body>
+<main>
+  <h1>움직이는 홈페이지 첫 화면 — 무료 틀</h1>
+  <p>스크롤하면 그림이 층마다 따로 움직이는 첫 화면이에요. 코딩은 몰라도 돼요. <b>그림 3장 + 문장 한 줄</b>이면 내 주제 첫 화면이 나와요.</p>
+
+  <div class="cards">
+    <a class="card" href="examples/space/"><b>🪐 우주 예시 열기</b><span>큰 글자가 내려가서 행성 뒤로 숨고, 여러 색 별이 반짝여요</span></a>
+    <a class="card" href="examples/homeoffice/"><b>🏠 홈오피스 예시 열기</b><span>노트북 쪽으로 다가가면서 아침 → 오후 → 밤으로 바뀌어요</span></a>
+  </div>
+
+  <h2>✨ 들어 있는 기능</h2>
+  <ul>
+    <li><b>층마다 따로 움직여요</b> — 뒷배경·가운데·앞 그림이 다른 빠르기로 움직여서 화면 안으로 들어가는 느낌이 나요.</li>
+    <li><b>큰 글자가 그림 뒤로 숨어요</b> — 글자를 그림 층 사이에 넣었어요.</li>
+    <li><b>별은 그림 파일이 아니에요</b> — 코드로 그린 별이라 가벼워요.</li>
+    <li><b>휴대폰 맞춤</b> — 휴대폰에선 그림을 아래에 붙이고 위쪽을 큰 글자로 채워요.</li>
+  </ul>
+
+  <h2>🧩 따라 하기 4단계</h2>
+
+  <div class="step">
+    <h3><em>1단계</em> 틀 파일 받기</h3>
+    <ol><li>아래 노란 버튼을 누르세요. <b>index.html</b> 파일 하나가 받아져요. (로그인 없어요)</li>
+        <li>바탕화면에 <b>새 폴더</b>를 하나 만들고, 받은 파일을 그 폴더에 넣어 두세요.</li></ol>
+    <p><a class="btn" href="examples/space/index.html" download="index.html">⬇ 틀 파일 받기 (index.html)</a></p>
+    <p class="word"><b>index.html</b> = 홈페이지 첫 화면이 들어 있는 파일이에요.</p>
+  </div>
+
+  <div class="step">
+    <h3><em>2단계</em> 챗GPT로 그림 3장 만들기</h3>
+    <ol>
+      <li>아래 노란 칸의 <b>「그림 문장 복사」</b>를 누르세요.</li>
+      <li><a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a> 을 열고, 입력 칸에 붙여 넣으세요. (Ctrl + V)</li>
+      <li><b>「꽃집」</b> 두 군데만 내 주제(카페, 공방, 학원…)로 바꾸고 보내세요.</li>
+      <li>그림이 나오면 그림을 누르고, 오른쪽 위 <b>⬇</b> → <b>「Download 3 images in this series」</b>(3장 모두 받기)를 누르세요.</li>
+      <li>받은 그림 3장을 1단계 폴더에 넣고, 이름을 <b>1, 2, 3</b> 으로 바꾸세요. 하늘·풍경 = <b>1</b>, 건물 = <b>2</b>, 앞쪽 꽃·풀 = <b>3</b>. (그림에 마우스 오른쪽 → 이름 바꾸기)</li>
+    </ol>
+    <div class="copy">
+      <p id="s1">꽃집 홈페이지 첫 화면에 쓸 그림을 세 장 만들어 주세요. 뒷배경(하늘과 먼 풍경) / 중간(꽃집 건물) / 앞(꽃과 풀) 세 장을 모두 같은 가로 16:9 크기로 만들고, 중간과 앞 두 장은 배경이 투명한 PNG로 만들어 주세요. 세 장을 겹쳐 놓으면 한 장면이 되게 해 주세요. 사람은 넣지 말아 주세요.</p>
+      <button class="btn" data-copy="s1">📋 그림 문장 복사</button>
+    </div>
+    <p class="word"><b>투명한 PNG</b> = 배경 없이 그림만 있는 파일이에요. 그래서 겹쳐 놓을 수 있어요.</p>
+  </div>
+
+  <div class="step">
+    <h3><em>3단계</em> 클로드에 올리고 문장 붙여 넣기</h3>
+    <ol>
+      <li><a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> 에서 <b>새 대화</b>를 여세요.</li>
+      <li>입력 칸 왼쪽 아래 <b>+</b> → <b>「Upload or add files」</b>(파일 올리기) → 폴더 안 파일 4개(index.html, 1, 2, 3)를 모두 고르세요.</li>
+      <li>아래 노란 칸의 <b>「만들기 문장 복사」</b>를 누르고 붙여 넣으세요.</li>
+      <li><b>「꽃집」</b>만 내 주제로 바꾸고 보내세요. 몇 분 걸려요.</li>
+      <li>다 되면 오른쪽에 <b>새 index.html</b> 이 열려요. 위쪽 <b>Copy 옆 ∨</b> → <b>「Download as HTML」</b>을 누르세요.</li>
+      <li>받은 파일을 폴더에 넣고 이름을 <b>index.html</b> 로 바꾸세요. (옛 파일은 바꿔치기) 파일을 두 번 누르면 내 첫 화면이 열려요.</li>
+    </ol>
+    <div class="copy">
+      <p id="s2">첨부한 index.html 은 스크롤하면 그림 층이 따로따로 움직이는 홈페이지 첫 화면이에요. 움직이는 코드는 그대로 두고, 주제만 「꽃집」으로 바꿔서 완성된 index.html 파일 하나로 만들어 주세요. 같이 올린 그림 3장을 층 그림으로 써 주세요. 파일 이름은 1.png(뒷배경) · 2.png(가운데) · 3.png(앞)이고, index.html 과 같은 폴더에 둡니다. 큰 글자·제목·소개 글·버튼 글·색도 꽃집에 맞게 바꾸고, 휴대폰에서도 빈 공간 없이 보이게 해 주세요.</p>
+      <button class="btn" data-copy="s2">📋 만들기 문장 복사</button>
+    </div>
+    <div class="tip"><b>오른쪽 화면에 그림이 깨져 보여요?</b> 정상이에요. 클로드 화면에는 그림 파일이 없어서 그래요. 폴더에서 index.html 을 열면 그림이 보여요.</div>
+    <div class="tip"><b>결과 화면이 안 보이고 글자(코드)만 길게 나왔어요?</b> 「미리보기 보여 줘」라고 한 번 더 보내세요.</div>
+    <div class="tip"><b>고치고 싶으면?</b> 「전체 색을 하늘색 계열로 바꿔 주세요」처럼 말로 한 줄씩 보내면 돼요.</div>
+    <div class="tip"><b>클로드는 유료 요금제(Pro 이상)에서 하시는 게 편해요.</b> 틀과 문장은 무료지만, 무료 요금제는 쓸 수 있는 양이 적어서 중간에 멈출 수 있어요.</div>
+  </div>
+
+  <div class="step">
+    <h3><em>4단계</em> 인터넷에 올리기</h3>
+    <ol>
+      <li><a href="https://app.netlify.com/drop" target="_blank" rel="noopener">app.netlify.com/drop</a> 을 여세요.</li>
+      <li>파일 4개가 든 <b>폴더를 통째로</b> 화면에 끌어다 놓으세요. 내 사이트 주소가 생겨요.</li>
+      <li>계속 쓰실 사이트라면 <b>이메일로 무료 가입</b>하고 내 사이트로 등록(Claim)해 두세요.</li>
+    </ol>
+    <p class="word"><b>넷리파이(Netlify)</b> = 내 사이트를 인터넷에 올려 두는 곳(호스팅)이에요.</p>
+  </div>
+
+  <h2>🎨 그림 없이 해 보고 싶다면</h2>
+  <p>2단계를 건너뛰고, 3단계에서 틀 파일만 올린 뒤 아래 문장을 붙여 넣으세요. 클로드가 그림까지 코드로 그려 줘요.</p>
+  <div class="copy">
+    <p id="s3">첨부한 index.html 은 스크롤하면 그림 층이 따로따로 움직이는 홈페이지 첫 화면이에요. 움직이는 코드는 그대로 두고, 주제만 「꽃집」으로 바꿔서 완성된 index.html 파일 하나로 만들어 주세요. 그림 파일(img 폴더)은 쓰지 말고, 하늘·먼 배경·가운데·앞 층 그림을 꽃집에 어울리게 코드(SVG)로 직접 그려 주세요. 큰 글자·제목·소개 글·버튼 글·색도 꽃집에 맞게 바꾸고, 휴대폰에서도 빈 공간 없이 보이게 해 주세요.</p>
+    <button class="btn" data-copy="s3">📋 그림 없이 만들기 문장 복사</button>
+  </div>
+
+  <h2>📖 처음 보는 말</h2>
+  <ul class="word">
+    <li><b>깃허브(GitHub)</b> — 파일을 무료로 올려 두고 나눠 주는 사이트예요. 이 페이지도 깃허브에 있어요.</li>
+    <li><b>클로드(Claude)</b> — 말로 시키면 코드를 짜 주는 AI 예요.</li>
+    <li><b>호스팅</b> — 내 사이트를 인터넷에 올려 두는 곳이에요.</li>
+  </ul>
+
+  <p><small>자유롭게 받아서 내 사이트에 쓰셔도 돼요. 예시 그림은 모두 AI 로 만든 그림이에요. · <a href="https://github.com/mikukjubu-pro/moving-homepage">저장소</a></small></p>
+</main>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.dataset.copy).innerText, old=b.textContent;
+    function done(){b.textContent='✅ 복사됐어요';setTimeout(function(){b.textContent=old},1800);}
+    function legacy(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();done();}
+    if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,legacy);}else{legacy();}
+  });
+});
+</script>
+</body>
+</html>
