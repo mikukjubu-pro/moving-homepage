@@ -43,6 +43,8 @@ html,body{margin:0;background:var(--bg)}
 .ls-root .uh{position:relative;height:250vh;background:var(--bg);--gb:0px}
 .ls-root .uh .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate}
 .ls-root .uh .sky{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+/* 컴퓨터 화면에선 그림이 하늘을 다 덮어 안 보임 → 안 보이는 반짝별이 계속 돌며 큰 화면에서 스크롤이 끊기지 않게 끔 (휴대폰은 하늘이 보여서 그대로) */
+@media (min-width:761px){.sky{display:none}}
 .ls-root .uh .win{position:absolute;inset:0;z-index:1;overflow:hidden;container-type:size;background:#0a0a1a}
 .ls-root .uh .comp{position:absolute;left:0;top:50%;width:max(100cqw,177.78cqh);aspect-ratio:1344/756;transform:translateY(-50%)}   
 .ls-root .uh .ly{position:absolute;left:0;top:0;width:100%;height:auto;max-width:none;display:block;border-radius:0;pointer-events:none;will-change:transform}
