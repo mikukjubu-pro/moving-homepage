@@ -3,14 +3,14 @@
 스크롤하면 그림이 층마다 따로 움직이는 홈페이지 첫 화면이에요.
 코딩은 몰라도 돼요. **그림 3장 + 문장 한 줄**이면 내 주제 첫 화면이 나와요.
 
-👉 **가장 쉬운 방법: [따라 하기 페이지 열기](https://mikukjubu.com/moving-homepage)** — 노란 「복사」 버튼과 「틀 파일 받기」 버튼이 있어요.
+👉 **가장 쉬운 방법: [따라 하기 페이지 열기](https://mikukjubu.com/blog/moving-homepage/)** — 노란 「복사」 버튼과 「틀 파일 받기」 버튼이 있어요.
 
 ![꽃집 예시 결과](guide/result.png)
 
 ## 🧩 따라 하기 4단계
 
 ### 1단계 — 틀 파일 받기
-1. [따라 하기 페이지](https://mikukjubu.com/moving-homepage)에서 노란 **「⬇ 틀 파일 받기」** 버튼을 누르세요. (로그인 없어요)
+1. [따라 하기 페이지](https://mikukjubu.com/blog/moving-homepage/)에서 노란 **「⬇ 틀 파일 받기」** 버튼을 누르세요. (로그인 없어요)
 2. 바탕화면에 **새 폴더**를 만들고, 받은 `index.html` 을 넣어 두세요.
 
 > `index.html` = 홈페이지 첫 화면이 들어 있는 파일이에요.
@@ -88,4 +88,4 @@
 ---
 
 자유롭게 받아서 내 사이트에 쓰셔도 돼요. 예시 그림과 안내 그림 속 그림은 모두 AI 로 만든 그림이에요.
-따라 하기 페이지: https://mikukjubu.com/moving-homepage · 저장소: https://github.com/mikukjubu-pro/moving-homepage
+따라 하기 페이지: https://mikukjubu.com/blog/moving-homepage/ · 저장소: https://github.com/mikukjubu-pro/moving-homepage
